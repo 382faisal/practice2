@@ -1,0 +1,19 @@
+name: Practice release 2
+
+on:
+  push:
+    tags: ["v*.*.*"]
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: echo "I would release $GITHUB_REF_NAME"
+
+  apply:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: practice2
+    steps:
+      - run: echo "Released $GITHUB_REF_NAME"
