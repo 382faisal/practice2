@@ -12,7 +12,16 @@ jobs:
       - run: echo "I would release $GITHUB_REF_NAME"
 
   apply:
+    needs: plan
     runs-on: ubuntu-latest
-    environment: practice
+    environment: practice2
     steps:
-      - run: echo "Released $GITHUB_REF_NAME"
+      - name: Release
+        env:
+          DEMO_PASSWORD: ${{ secrets.DEMO_PASSWORD }}
+        run: |
+          if [ -z "$DEMO_PASSWORD" ]; then
+            echo "No password, cannot release"
+            exit 1
+          fi
+          echo "Password found, released $GITHUB_REF_NAME"
