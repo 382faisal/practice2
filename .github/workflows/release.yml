@@ -12,8 +12,7 @@ jobs:
       - run: echo "I would release $GITHUB_REF_NAME"
 
   apply:
-    needs: plan
     runs-on: ubuntu-latest
-    environment: typo-test
+    environment: practice
     steps:
       - run: echo "Released $GITHUB_REF_NAME"
